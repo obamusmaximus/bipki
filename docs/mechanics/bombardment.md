@@ -2,7 +2,7 @@
 
 Read this before building the bombardment or any weapon of the jetpack loadout. Update it when the build lands (see `docs/mechanics/README.md`): rewrite it as "how it works" and add a Scripts line. Name tunables, never their values. Names below marked (planned) are proposals for `BombardmentStats`.
 
-**Related:** the loadout, its tracking and its afterburner are in `jet.md`; how a weapon plugs in is in `loadouts.md`; `Enemy.take_hit` (not yet written) and the rewind in `combat.md` and `rewind.md`.
+**Related:** the loadout and its afterburner are in `jet.md`, its tracking in `jet_tracking.md`, the main weapon (pellet homing, a model for the missiles') in `seeker_shotgun.md`; how a weapon plugs in is in `loadouts.md`; `Enemy.take_hit` (not yet written) and the rewind in `combat.md` and `rewind.md`.
 
 ## Intent
 The jetpack kit is about handling many targets at once. Hover and surge are its micro combat flow; the afterburner is its travel between objectives, and it scouts (tracks) every enemy near. Bombardment is the afterburner's weapon: an initiation tool when the player flies into a fight, or a way to whittle down a clump of enemies between sorties out of cover. It is the only weapon usable while the afterburner burns, and usable only then (the other abilities are locked out in the afterburner, `JetLoadout.abilities_locked()`).
