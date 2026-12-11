@@ -24,7 +24,7 @@ _Last updated: 2026-12-11_
 
 ## Current goals
 1. **Make the core gameplay feel right:** iron out swing, launch, wall run and combat.
-2. **Experiment (this branch):** the jetpack loadout (`jet.md`) and its weapons, tested on the open night island level (`island.md`).
+2. **Experiment:** the jetpack loadout (`jet.md`) and its weapons, tested on the open night island level (`island.md`).
 3. **Make it look and sound good.** Textures and sounds are first passes (sounds are synthesized in code).
 
 ## Cross-cutting known issues and gotchas
@@ -33,7 +33,7 @@ _Last updated: 2026-12-11_
 - GDScript 4.7: `Array[T]()` doesn't parse (declare a typed local first). A `const` can't hold `PackedVector3Array([...])`. Scalars passed to functions are copies, so return results.
 
 ## Next up
-1. **This branch:** the jetpack weapons: bombardment (build order in `bombardment.md`; the user directs weapon work step by step), micro weapons (undecided), a loadout picker. The island's water passes are "later, not now" (`island.md`).
+1. **Jetpack weapons:** bombardment (build order in `bombardment.md`; the user directs weapon work step by step), micro weapons (undecided), a loadout picker. The island's water passes are "later, not now" (`island.md`).
 2. **Core feel:** whatever the user's playtests turn up. Per-mechanic next steps are in each doc.
 3. **Enemy variants** as extra `.tres` files.
 4. **Cheap visuals:** landing camera dip, building colour variety (MultiMesh tint), vignette and grain, hook trail, a melee impact effect.
@@ -44,4 +44,4 @@ _Last updated: 2026-12-11_
 
 ## Layout and branches
 - Feature folders: `player/`, `jet/` (the jetpack loadout and its HUD module), `enemy/`, `hud/`, `menus/`, `effects/`, `levels/arena/`, `levels/city/`, `levels/island/`, `world/`, `rewind/`, `tuning/`, `debug/` (dev-only tools: the tuning panel, `docs/tuning_panel.md`; the playtest log, `docs/playtest_log.md`). Each mechanic doc lists its scripts. Headless checks: `docs/testing.md`. Running the game, controls: `README.md`. Entry point for other agents: `AGENTS.md`.
-- Remote: GitHub `origin` (`obamusmaximus/bipki`). Work happens on feature branches off `main` (one topic per branch); finished branches are merged and deleted. Everything up to the seeker shotgun and the island is in `main`. The current branch is `jet-v3`.
+- Remote: GitHub `origin` (`obamusmaximus/bipki`). Work happens on feature branches off `main` (one topic per branch); finished branches are merged and deleted. No feature branch is open: start the next topic on a new branch off `main`.
