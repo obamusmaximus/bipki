@@ -1,10 +1,10 @@
 # STATUS
 
-Loaded into every session through `CLAUDE.md`, so keep it short: this is an index. Mechanic detail goes in `docs/mechanics/`, not here.
+Read at the start of every session, so keep it short: this is an index. Mechanic detail goes in `docs/mechanics/`, not here.
 
 **Playtesting:** the user playtests thoroughly after every feature. If they don't mention a feature, it works as intended. Don't label things "not playtested".
 
-_Last updated: 2026-11-19_
+_Last updated: 2026-12-11_
 
 ## Current state
 | Mechanic | Doc (`docs/mechanics/`) | Where it stands |
@@ -20,7 +20,7 @@ _Last updated: 2026-11-19_
 | Seeker shotgun (jet weapon) | `seeker_shotgun.md` | Main weapon (LMB, no cooldown): pellets dealt out to the tracks newest first, homing after a short delay, giving up once out of reach (braking kept behind a switch), fading tracers. |
 | Bombardment (jet weapon) | `bombardment.md` | Designed, not built: an afterburner-only salvo of homing missiles, one per tracked enemy, rising then diving, with ownerless retargeting at the terminal phase. |
 | Island level (night, water) | `island.md` | Skeleton built (`levels/island/island.tscn`, run on its own): island box with the arena's grid lit (shared `grid.gdshaderinc`), a flat walkable sea, spawners, a flight grid reaching out over the water. Night lighting (`NightStats`): low moon with soft shadows, custom sky (gradient, moon disc, stars), sky ambient, horizon fog, warm lamps. Water v1 (`WaterStats`, Water tab): faceted summed sine waves calming away from the island, deep-to-shallow light in steps measured from flat water plus a stepped crest tint (the swell reads from above), glitter path toward every light (moon here, a sun or street lights elsewhere; lamps glitter in their own colour). Shore: foam band with a ragged churning edge, broken foam lines travelling in toward the cliffs, waves damped near the cliffs. Main scene. Next: the "later, not now" water passes in `island.md`, when wanted. |
-| Levels, HUD, menus | `levels_and_hud.md` | Island is the main scene; arena and city still loadable. HUD in anchor groups (corners, edge midpoints, centre) with the edge groups bent by a helmet-visor shader; ability indicators (flash on use, lit while on, outline for time left or a charge; no ability text at the bottom); speedometer dial; minimap in a rounded box sized and visually centred on its wireframe; tuning panel with Level and Water tabs. |
+| Levels, HUD, menus | `levels_and_hud.md` | Island is the main scene; arena and city still loadable. HUD in anchor groups (corners, edge midpoints, centre) with the edge groups bent by a helmet-visor shader; ability indicators (flash on use, lit while on, outline for time left or a charge; no ability text at the bottom); speedometer dial; minimap in a rounded box sized and visually centred on its wireframe; tuning panel with an animated diagram per setting (`docs/tuning_panel.md`). |
 
 ## Current goals
 1. **Make the core gameplay feel right:** iron out swing, launch, wall run and combat.
@@ -43,5 +43,5 @@ _Last updated: 2026-11-19_
 8. **Code:** move sound parameters out of `_ready`.
 
 ## Layout and branches
-- Feature folders: `player/`, `jet/` (the jetpack loadout and its HUD module), `enemy/`, `hud/`, `menus/`, `effects/`, `levels/arena/`, `levels/city/`, `levels/island/`, `world/`, `rewind/`, `tuning/`, `debug/` (dev-only tools: `debug/tuning/` builds the tuning panel from the stats resources; the playtest log, `docs/playtest_log.md`). Each mechanic doc lists its scripts. Headless test notes: `docs/testing.md`.
+- Feature folders: `player/`, `jet/` (the jetpack loadout and its HUD module), `enemy/`, `hud/`, `menus/`, `effects/`, `levels/arena/`, `levels/city/`, `levels/island/`, `world/`, `rewind/`, `tuning/`, `debug/` (dev-only tools: the tuning panel, `docs/tuning_panel.md`; the playtest log, `docs/playtest_log.md`). Each mechanic doc lists its scripts. Headless checks: `docs/testing.md`. Running the game, controls: `README.md`. Entry point for other agents: `AGENTS.md`.
 - Remote: GitHub `origin` (`obamusmaximus/bipki`). Work happens on feature branches off `main` (one topic per branch); finished branches are merged and deleted. Everything up to the seeker shotgun and the island is in `main`. The current branch is `jet-v3`.

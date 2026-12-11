@@ -21,16 +21,19 @@
 - Follow the official GDScript style guide: `snake_case` for files, functions, and variables; `PascalCase` for classes and nodes.
 
 ## Session workflow
-- **`STATUS.md` is imported at the end of this file**, so it is already loaded at the start of every session.
+- **Read `STATUS.md` at the start of every session.** Claude Code imports it through the last line of this file; any other agent opens it itself.
 - **Working on a mechanic? Read its doc in `docs/mechanics/`** (the glossary below says which) before touching its scripts, and read only the scripts it lists unless the task needs more.
-- **Writing a headless test?** Read `docs/testing.md` first.
+- **Running or writing a headless test?** Read `docs/testing.md` first.
+- **Adding a tunable or stats class, or changing the tuning panel?** Read `docs/tuning_panel.md`.
 - **At the end of a task, update the mechanic's doc, then `STATUS.md`.** Follow the documenting principles in `docs/mechanics/README.md`.
+- **All documentation must work for any coding agent**, not just the one writing it: the user switches between them. How: the same principles.
 - Several sessions may work in this checkout at once, one per mechanic. Touch only your mechanic's doc, and re-read `STATUS.md` right before editing it.
+- **No AI attribution in git:** no co-author trailer or "generated with" line in commits or PRs.
 - `GAME_DESIGN.md` is optional reading for design discussions.
 - **Playtest logs** (`playtest_logs/`, saved in game with L): read them only when the user asks, and read `docs/playtest_log.md` first.
 
 ## Glossary
-Game-specific terms. Use them consistently in code, comments and conversation. Each is defined in the mechanic doc in brackets (all in `docs/mechanics/`).
+Game-specific terms. Use them consistently in code, comments and conversation. Each is defined in the doc in brackets (in `docs/mechanics/` unless a path is given).
 
 - **[`grapple.md`]** grapple, fire, hit point, ground plane, extend, attach (connect), detach, launch, launch aim point, swing, reel, rope, mid-body, rope retract, anchor push-out, swing from a moving anchor, hit-stop, shake, crosshair (reticle), reel bar
 - **[`combat.md`]** enemy, enemy lock (snap), launch at an enemy (strike), melee (body hit), knockback, throw, bullet time, pull point, draw and flick (throw power), camera weight, impact damage, release prediction, damage numbers
@@ -43,7 +46,8 @@ Game-specific terms. Use them consistently in code, comments and conversation. E
 - **[`seeker_shotgun.md`]** seeker shotgun, pellet, homing delay, give up (out of reach), brake into turns, tracer
 - **[`bombardment.md`]** bombardment, salvo, owner, ownerless missile, terminal phase (designed, not built)
 - **[`island.md`]** island, moon glitter (glitter), shore factor, shore bands, shore calm
-- **[`levels_and_hud.md`]** arena, city, enemy spawner, HUD scale, speedometer, minimap, effects, pause menu, tuning panel
+- **[`levels_and_hud.md`]** arena, city, enemy spawner, HUD scale, speedometer, minimap, effects, pause menu
+- **[`docs/tuning_panel.md`]** tuning panel, tuning diagram
 
 - **Dev-only tools live in `debug/`** (one subfolder per tool) and their scripts start their doc comment with "Debug:". Gameplay must never depend on them; they hook in through groups and signals.
 
