@@ -3,7 +3,8 @@ extends PanelContainer
 ## Debug: the panel (opened from the pause menu) for tuning the game while testing it. Tabs: Player, Camera (camera feel and
 ## HUD scale), Grapple, Drone, HUD (minimap and trajectory arc), Level, Debug (playtest log). Each tab shows the stats resources of its classes found in `res://tuning/`, with one foldable
 ## sub-label per `@export_group` (see TuningFields). Values change live; Save writes the current tab's
-## resources back to their .tres files, Reset reloads them from disk.
+## resources back to their .tres files, Reset reloads them from disk. The preview column beside the tabs
+## (TuningPreview) shows an animated diagram and the description of the setting last hovered.
 ## To add a new stats resource, put its .tres in `tuning/` and list its class in TABS.
 
 ## Emitted when Back is pressed. The pause menu closes this panel.
@@ -23,13 +24,14 @@ const TABS: Dictionary = {
 	"Debug": ["PlaytestLogStats"],
 }
 const MAX_TAB_HEIGHT: float = 460.0
-const MAX_WIDTH: float = 780.0
+const MAX_WIDTH: float = 1160.0
 
 var _built: bool = false
 ## Stats class name to the resources of that class found in TUNING_DIR.
 var _by_class: Dictionary = {}
 
 @onready var _tabs: TabContainer = %Tabs
+@onready var _preview: TuningPreview = %Preview
 @onready var _status: Label = %Status
 @onready var _save_button: Button = %SaveButton
 @onready var _reset_button: Button = %ResetButton
@@ -58,6 +60,7 @@ func fit_to_screen() -> void:
 	var room: Vector2 = get_viewport_rect().size / menu_scale
 	_tabs.custom_minimum_size.y = clampf(room.y - 220.0, 200.0, MAX_TAB_HEIGHT)
 	custom_minimum_size.x = clampf(room.x - 40.0, 400.0, MAX_WIDTH)
+	_preview.visible = custom_minimum_size.x >= MAX_WIDTH * 0.8 # Too narrow: the rows need the room.
 
 
 func _build() -> void:
@@ -103,7 +106,7 @@ func _fill_tab(scroll: ScrollContainer) -> void:
 			header.add_theme_font_size_override("font_size", 18)
 			header.add_theme_color_override("font_color", Color(1.0, 0.8, 0.45))
 			column.add_child(header)
-			column.add_child(TuningFields.build(resource))
+			column.add_child(TuningFields.build(resource, _preview.show_for))
 			shown.append(resource)
 	scroll.set_meta("resources", shown)
 
@@ -132,6 +135,7 @@ func _on_reset_pressed() -> void:
 		var fresh: Resource = ResourceLoader.load(resource.resource_path, "", ResourceLoader.CACHE_MODE_IGNORE)
 		if fresh != null:
 			TuningFields.copy_values(fresh, resource)
+	_preview.clear()
 	var column: Node = scroll.get_child(0)
 	for child: Node in column.get_children():
 		column.remove_child(child)

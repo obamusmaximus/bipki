@@ -5,6 +5,7 @@ extends RefCounted
 ## slider and number box (floats, ints), a checkbox, a colour button, or a box per element (float arrays).
 ## Edits write straight into the resource and call `emit_changed()`, so parts that listen can refresh.
 ## No resource needs to be registered: add an `@export` to a stats script and it shows up here.
+## Hovering a row, or focusing its editor, calls `on_hover(resource, prop, description)` (the panel's preview).
 
 const LABEL_WIDTH: float = 190.0
 const SLIDER_WIDTH: float = 220.0
@@ -12,7 +13,7 @@ const NUMBER_WIDTH: float = 110.0
 
 
 ## A VBoxContainer holding one foldable section per `@export_group` of `resource`.
-static func build(resource: Resource) -> Control:
+static func build(resource: Resource, on_hover: Callable = Callable()) -> Control:
 	var column := VBoxContainer.new()
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var tooltips: Dictionary = _read_tooltips(resource.get_script() as Script)
@@ -23,7 +24,7 @@ static func build(resource: Resource) -> Control:
 			group_title = str(info["name"])
 			body = null  # The section is only made once a row needs it, so empty groups don't show.
 			continue
-		var row: Control = _make_row(resource, info, tooltips)
+		var row: Control = _make_row(resource, info, tooltips, on_hover)
 		if row == null:
 			continue
 		if body == null:
@@ -60,7 +61,7 @@ static func copy_values(source: Resource, target: Resource) -> void:
 	target.emit_changed()
 
 
-static func _make_row(resource: Resource, info: Dictionary, tooltips: Dictionary) -> Control:
+static func _make_row(resource: Resource, info: Dictionary, tooltips: Dictionary, on_hover: Callable) -> Control:
 	var prop: String = info["name"]
 	var value: Variant = resource.get(prop)
 	var editor: Control
@@ -91,7 +92,21 @@ static func _make_row(resource: Resource, info: Dictionary, tooltips: Dictionary
 	row.tooltip_text = label.tooltip_text
 	row.add_child(label)
 	row.add_child(editor)
+	if on_hover.is_valid():
+		row.mouse_filter = Control.MOUSE_FILTER_PASS
+		var show: Callable = on_hover.bind(resource, prop, label.tooltip_text)
+		row.mouse_entered.connect(show)
+		_connect_focus(editor, show)
 	return row
+
+
+## Calls `show` when `control` or any control inside it takes focus.
+static func _connect_focus(control: Control, show: Callable) -> void:
+	if control.focus_mode != Control.FOCUS_NONE:
+		control.focus_entered.connect(show)
+	for child: Node in control.get_children(true):
+		if child is Control:
+			_connect_focus(child as Control, show)
 
 
 static func _number_editor(resource: Resource, prop: String, info: Dictionary, value: float) -> Control:
