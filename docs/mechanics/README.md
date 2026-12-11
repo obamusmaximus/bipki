@@ -11,9 +11,16 @@ One doc per load-bearing mechanic, listed in the table in `STATUS.md`. Each hold
   - Update "Known issues".
 
 ## Documenting principles (all docs)
+**Every doc must work for any agent.** The user switches between coding agents, so all documentation is written for maximum compatibility between them:
+- **Plain Markdown in the repository.** Nothing a reader needs may live only in one agent's memory, settings, skills, or a conversation. A lasting decision or preference from the user goes into a doc.
+- **Plain paths and commands.** Name files by their path from the project root and give shell commands that run as written. Don't rely on one agent's tools, slash commands or import syntax; where such a feature is used (the `@STATUS.md` line in `CLAUDE.md`), also say in words what to open.
+- **Neutral wording.** Write "the agent" or "a session", not a product name, unless the fact is about that product.
+- **One set of rules.** They stay in `CLAUDE.md` for every agent. An agent that looks for another filename gets a short file pointing there, as `AGENTS.md` does, never a copy.
+
+The rest:
 1. **Write for the next session, not as a record.** Keep only what a fresh session needs and can't cheaply get from the code or git.
-2. **One home per fact.** Rules go in `CLAUDE.md`, current state and next up in `STATUS.md`, mechanic detail in its doc, test-harness notes in `docs/testing.md`, design in `GAME_DESIGN.md`. Point to the home instead of copying.
-3. **Only every-session facts go in `CLAUDE.md` and `STATUS.md`.** Both are loaded into every session, so a line there costs every session. Anything only some sessions need goes in the doc for that work, with a pointer.
+2. **One home per fact.** Rules go in `CLAUDE.md`, current state and next up in `STATUS.md`, mechanic detail in its doc, headless testing in `docs/testing.md`, debug tools in `docs/tuning_panel.md` and `docs/playtest_log.md`, design in `GAME_DESIGN.md`, running the game, controls and the folder map in `README.md`. `AGENTS.md` only points to the others. Point to the home instead of copying.
+3. **Only every-session facts go in `CLAUDE.md` and `STATUS.md`.** Every session reads both in full, so a line there costs every session. Anything only some sessions need goes in the doc for that work, with a pointer.
 4. **Name parameters, never values.** The `.tres` files are the source of truth.
 5. **Describe the present.** Rewrite to match the code and delete what's no longer true. No changelog, no dated entries, no "now" or "fixed": git has the history.
 6. **"Tried and passed on" is the exception to deleting.** It's what git can't recover. One line per approach: what, and why it was dropped. Remove a line only if the approach is adopted after all.

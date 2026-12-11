@@ -3,7 +3,7 @@
 Read this before adding or changing a loadout, or touching how Player or the Hud talk to one. Update it at the end of the task (see `docs/mechanics/README.md`). Name tunables, never their values.
 
 **Scripts:** `player/loadout.gd` (`Loadout` base), `player/grapple_loadout.gd` + `.tscn` (`GrappleLoadout`), `player/swing_step.gd` (`SwingStep`), `player/player.gd` (the loadout API), `hud/loadout_hud.gd` (`LoadoutHud` base), `hud/grapple_hud.gd` + `.tscn` (`GrappleHud`), `hud/hud.gd` (`Hud.SLOTS`, `Hud.mount`, `Hud.set_speed_tag`). The jetpack loadout is in `jet/` (`jet.md`).
-**Related:** the grapple's own mechanics are in `grapple.md` and `combat.md`; the jetpack's in `jet.md`; the shared body's in `movement.md`; the HUD layout in `levels_and_hud.md`.
+**Related:** the grapple's own mechanics are in `grapple.md` and `combat.md`; the jetpack's in `jet.md` (with `jet_tracking.md`, `seeker_shotgun.md`, `bombardment.md`); the shared body's in `movement.md`; the HUD layout in `levels_and_hud.md`.
 
 ## Intent
 The grapple is the core verb, but an alternate ability set (a jetpack with tracking weapons) is being tried as an experiment. A **loadout** is one whole ability set, swapped as a unit, so a new one lives in its own files and never adds branches to Player or the Hud. Two exist: `GrappleLoadout` and `JetLoadout` (the default while the jetpack is being playtested).
